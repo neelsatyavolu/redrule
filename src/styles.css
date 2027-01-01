@@ -132,10 +132,16 @@ button {
   animation: arrive 220ms ease-out;
 }
 
+/* What a switch replaces (components/Dissolve.tsx): it eases in as a copy of the old content fades out. Nothing moves. */
+@keyframes dissolve { from { opacity: 0; } }
+.dissolve { animation: dissolve 340ms 90ms cubic-bezier(0.4, 0, 0.4, 1) backwards; }
+[data-ghost], [data-ghost] * { animation: none !important; transition: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   .recording-dot,
   .rise,
-  .arrive {
+  .arrive,
+  .dissolve {
     animation: none;
   }
 }

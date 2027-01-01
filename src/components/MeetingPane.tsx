@@ -6,6 +6,7 @@ import { AskBar } from "./AskBar";
 import type { Meeting } from "../lib/types";
 import { useMeetingDetail } from "../lib/useMeetingDetail";
 import { useDialogs } from "./dialogs/dialogState";
+import { Dissolve } from "./Dissolve";
 import { MeetingDropdown } from "./MeetingMenu";
 import { IconButton, RecordingDot, Segmented, Spinner } from "./ui";
 import { NoteView } from "./views/NoteView";
@@ -118,13 +119,13 @@ function SavedMeeting({ meeting, revision }: { meeting: Meeting; revision: numbe
         />
       }
     >
-      <div key={tab} className="arrive h-full">
+      <Dissolve key={tab} className="h-full">
         {tab === "notes" ? (
           <NoteView meeting={meeting} note={note} />
         ) : (
           <TranscriptView meeting={meeting} segments={transcript} title={note.title} />
         )}
-      </div>
+      </Dissolve>
       {own && <AskBar meetingId={meeting.id} />}
     </Chrome>
   );
